@@ -77,7 +77,7 @@ Yıldız ve yüzde çubuğu yok. Her simge işte, üniversitede veya herkese aç
 Her gece [bu sayfanın arkasındaki C# programı](src/Board) yeniden ölçer ve buraya basar. Kimse elle yazmaz.
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="art/measure-code-tr-dark.svg"><img src="art/measure-code-tr-light.svg" width="415" alt="Kodum nelerden oluşuyor: herkese açık depolarımda yazdığım satırlar, dillere göre. Önce C#, sonra Razor."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="art/measure-code-tr-dark.svg"><img src="art/measure-code-tr-light.svg" width="415" alt="Kodum nelerden oluşuyor: herkese açık depolarımdaki satırlar, dillere göre. En çok C# var."></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="art/measure-year-tr-dark.svg"><img src="art/measure-year-tr-light.svg" width="415" alt="Son 12 aydaki katkılarım, aylara göre."></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="art/measure-week-tr-dark.svg"><img src="art/measure-week-tr-light.svg" width="415" alt="Son 12 aydaki katkılarım, haftanın günlerine göre."></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="art/measure-work-tr-dark.svg"><img src="art/measure-work-tr-light.svg" width="415" alt="Bu sayfa iş başında: ziyaret, plakalardaki ad, ziyaretçiye cevap süresi, yapılan baskı."></picture>
@@ -101,7 +101,7 @@ Bıraktınız bile: bu sayfayı açmanız bir nokta ekledi. Resim, üç renkle b
 <picture><source media="(prefers-color-scheme: dark)" srcset="art/print-tr-dark.svg"><img src="art/print-tr-light.svg" alt="Renkli noktalardan oluşan bir İstanbul akşamı: kule, vapur ve alçalan güneş. Her ziyaret bir nokta ekler."></picture>
 
 <!-- visits -->
-Şimdiye kadar **2.753 ziyaret** oldu. Sırada görünecek olan: vapur, 4.000 ziyarette.
+Şimdiye kadar **2.761 ziyaret** oldu. Sırada görünecek olan: vapur, 4.000 ziyarette.
 <!-- /visits -->
 
 ### Adınızı da ekleyin

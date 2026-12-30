@@ -84,15 +84,16 @@ internal static partial class Readers
         return times.Count == 0 ? null : new Answers(times.Count, (int)Math.Round(times.Average()));
     }
 
-    /// <summary>Depo arşivindeki boş olmayan satırları dile göre sayar. Hazır tema, kütüphane, üretilmiş dosya ve çok büyük dosya sayılmaz.</summary>
+    /// <summary>Depo arşivindeki boş olmayan satırları dile göre sayar. Hazır tema, kütüphane, üretilmiş dosya, çok büyük dosya ve deponun `.gitattributes` içinde hazır diye işaretlediği dosya sayılmaz.</summary>
     public static IReadOnlyDictionary<string, int> CountLines(Stream archive)
     {
         using var zip = new ZipArchive(archive, ZipArchiveMode.Read);
         var lines = new SortedDictionary<string, int>(StringComparer.Ordinal);
+        var marked = ReadMarks(zip);
         foreach (var entry in zip.Entries)
         {
             var path = entry.FullName[(entry.FullName.IndexOf('/') + 1)..];
-            if (entry.Length > LargestFile || IsReadyMade(path) || !Languages.TryGetValue(Path.GetExtension(path), out var language))
+            if (entry.Length > LargestFile || IsReadyMade(path) || marked.Any(mark => mark.IsMatch(path)) || !Languages.TryGetValue(Path.GetExtension(path), out var language))
             {
                 continue;
             }
@@ -111,6 +112,28 @@ internal static partial class Readers
         }
 
         return lines;
+    }
+
+    /// <summary>Deponun kökündeki `.gitattributes` dosyasından hazır veya üretilmiş diye işaretlenen yolları okur; GitHub da dil etiketinde aynı işaretlere uyar.</summary>
+    private static List<Regex> ReadMarks(ZipArchive zip)
+    {
+        if (zip.Entries.FirstOrDefault(entry => entry.FullName.EndsWith("/.gitattributes", StringComparison.Ordinal) && entry.FullName.Count(letter => letter == '/') == 1) is not { } file)
+        {
+            return [];
+        }
+
+        using var reader = new StreamReader(file.Open());
+        return [.. reader.ReadToEnd().Split('\n')
+            .Select(line => line.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
+            .Where(parts => parts.Length > 1 && !parts[0].StartsWith('#') && parts.Skip(1).Any(part => part is "linguist-vendored" or "linguist-vendored=true" or "linguist-generated" or "linguist-generated=true"))
+            .Select(parts => ToPattern(parts[0]))];
+    }
+
+    /// <summary>Git yol kalıbını düzenli ifadeye çevirir. İçinde `/` olmayan kalıp her klasörde geçerlidir.</summary>
+    private static Regex ToPattern(string glob)
+    {
+        var body = Regex.Escape(glob.TrimStart('/')).Replace(@"\*\*/", "(.*/)?").Replace(@"\*\*", ".*").Replace(@"\*", "[^/]*").Replace(@"\?", "[^/]");
+        return new Regex($"{(glob.Contains('/') ? "^" : "(^|/)")}{body}$", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
     }
 
     /// <summary>Dosya hazır tema, kütüphane veya araç çıktısı mı?</summary>
@@ -136,6 +159,6 @@ internal static partial class Readers
     [GeneratedRegex(@">([\d,]+)</text>")]
     private static partial Regex BadgePattern();
 
-    [GeneratedRegex(@"(^|/)(wwwroot|dist|libs?|node_modules|vendor|bin|obj|packages|Migrations|android|ios|build|assets)/|\.min\.|\.Designer\.|\.g\.|\.(l|y)\.(c|h)$|AssemblyInfo|bootstrap|jquery|extension\.js$", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"(^|/)(wwwroot|dist|libs?|node_modules|vendor|bin|obj|packages|Migrations|android|ios|build|assets)/|\.min\.|\.Designer\.|\.g\.|\.(l|y)\.(c|h)$|AssemblyInfo|bootstrap|jquery|extension\.js$|(^|/)lang/[^/]+/(auth|pagination|passwords|validation)\.php$", RegexOptions.IgnoreCase)]
     private static partial Regex ReadyMadePattern();
 }

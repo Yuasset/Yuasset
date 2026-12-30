@@ -270,22 +270,38 @@ public sealed class BoardTests
     [Fact]
     public void Only_my_own_lines_are_counted()
     {
-        using var file = new MemoryStream();
+        using var archive = CreateArchive(
+            ("Program.cs", "one\n\n  \ntwo\n"), ("Views/Home.cshtml", "one\n"), ("wwwroot/theme.css", "theme\n"),
+            ("Migrations/First.cs", "made by a tool\n"), ("js/jquery.js", "library\n"), ("lang/tr/validation.php", "framework\n"), ("photo.png", "not code\n"));
+
+        Assert.Equal(new Dictionary<string, int> { ["C#"] = 2, ["Razor"] = 1 }, Readers.CountLines(archive));
+    }
+
+    [Fact]
+    public void Files_marked_as_ready_made_are_left_out()
+    {
+        using var archive = CreateArchive(
+            (".gitattributes", "# theme\r\n* text=auto\r\nAreas/**/Panel.cshtml linguist-vendored\r\n/site/** linguist-vendored=true\r\n*.gen.cs linguist-generated\r\nMine.cs -linguist-vendored\r\n"),
+            ("Areas/Admin/Views/Panel.cshtml", "theme\n"), ("Areas/Panel.cshtml", "theme\n"), ("Areas/Admin/Views/List.cshtml", "mine\n"),
+            ("site/app/main.ts", "theme\n"), ("src/site/main.ts", "mine\n"), ("src/Api.gen.cs", "tool\n"), ("Mine.cs", "mine\n"));
+
+        Assert.Equal(new Dictionary<string, int> { ["C#"] = 1, ["Razor"] = 1, ["TypeScript"] = 1 }, Readers.CountLines(archive));
+    }
+
+    private static MemoryStream CreateArchive(params (string Path, string Text)[] files)
+    {
+        var file = new MemoryStream();
         using (var zip = new ZipArchive(file, ZipArchiveMode.Create, leaveOpen: true))
         {
-            foreach (var (path, text) in new[]
+            foreach (var (path, text) in files)
             {
-                ("shop-main/Program.cs", "one\n\n  \ntwo\n"), ("shop-main/Views/Home.cshtml", "one\n"), ("shop-main/wwwroot/theme.css", "theme\n"),
-                ("shop-main/Migrations/First.cs", "made by a tool\n"), ("shop-main/js/jquery.js", "library\n"), ("shop-main/photo.png", "not code\n"),
-            })
-            {
-                using var writer = new StreamWriter(zip.CreateEntry(path).Open());
+                using var writer = new StreamWriter(zip.CreateEntry($"shop-main/{path}").Open());
                 writer.Write(text);
             }
         }
 
         file.Position = 0;
-        Assert.Equal(new Dictionary<string, int> { ["C#"] = 2, ["Razor"] = 1 }, Readers.CountLines(file));
+        return file;
     }
 
     [Fact]

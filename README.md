@@ -77,7 +77,7 @@ No stars and no skill bars. Each symbol is something I have used at work, at uni
 Measured again every night by [the C# program behind this page](src/Board), then printed here. Nobody types them in.
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="art/measure-code-en-dark.svg"><img src="art/measure-code-en-light.svg" width="415" alt="What my code is made of: lines I wrote in my public repositories, by language. C# comes first, Razor second."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="art/measure-code-en-dark.svg"><img src="art/measure-code-en-light.svg" width="415" alt="What my code is made of: lines in my public repositories, by language. C# comes first."></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="art/measure-year-en-dark.svg"><img src="art/measure-year-en-light.svg" width="415" alt="My contributions by month over the last 12 months."></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="art/measure-week-en-dark.svg"><img src="art/measure-week-en-light.svg" width="415" alt="My contributions by weekday over the last 12 months."></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="art/measure-work-en-dark.svg"><img src="art/measure-work-en-light.svg" width="415" alt="This page at work: visits so far, names on the plates, seconds to answer a guest, prints so far."></picture>
@@ -101,7 +101,7 @@ You already did: opening this page added a dot. This is an evening in Istanbul, 
 <picture><source media="(prefers-color-scheme: dark)" srcset="art/print-en-dark.svg"><img src="art/print-en-light.svg" alt="An evening in Istanbul, made of colored dots: a tower, a ferry and a low sun. Every visit adds one dot."></picture>
 
 <!-- visits -->
-**2,753 visits** so far. Next to come into view: the ferry, at 4,000 visits.
+**2,761 visits** so far. Next to come into view: the ferry, at 4,000 visits.
 <!-- /visits -->
 
 ### Add your name too
