@@ -1,4 +1,213 @@
 {
-  "contributions": 559,
-  "day": "2026-12-30"
+  "visits": 2753,
+  "newVisits": 0,
+  "ownReads": 1,
+  "calendar": {
+    "total": 560,
+    "months": {
+      "2026-01": 0,
+      "2026-02": 0,
+      "2026-03": 0,
+      "2026-04": 0,
+      "2026-05": 3,
+      "2026-06": 114,
+      "2026-07": 21,
+      "2026-08": 0,
+      "2026-09": 0,
+      "2026-10": 11,
+      "2026-11": 122,
+      "2026-12": 289
+    },
+    "weekdays": [
+      20,
+      51,
+      69,
+      180,
+      109,
+      90,
+      41
+    ],
+    "bestDay": "2026-12-10",
+    "best": 123
+  },
+  "code": {
+    "ASP.Net-Core-CRUD-Project": {
+      "pushed": "2022-07-11T14:38:44Z",
+      "lines": {
+        "ASP.NET": 266,
+        "C#": 475,
+        "CSS": 76,
+        "SQL": 22
+      }
+    },
+    "Asp.Net-MVC": {
+      "pushed": "2024-12-15T09:36:14Z",
+      "lines": {
+        "C#": 661,
+        "Razor": 1519
+      }
+    },
+    "BSM304-WorkGroup17-OS-Process-FCFS-SJF-Analyzer": {
+      "pushed": "2023-07-17T07:30:58Z",
+      "lines": {
+        "Java": 136
+      }
+    },
+    "CarbonFormProject": {
+      "pushed": "2025-11-27T07:42:20Z",
+      "lines": {
+        "C#": 811,
+        "CSS": 40,
+        "Razor": 425
+      }
+    },
+    "Data-Structures-and-Algorithms": {
+      "pushed": "2022-07-11T14:33:56Z",
+      "lines": {
+        "C++": 313,
+        "Java": 271
+      }
+    },
+    "LexAnalyzer-YaccParsing": {
+      "pushed": "2022-09-12T10:17:01Z",
+      "lines": {
+        "Lex": 20,
+        "Yacc": 36
+      }
+    },
+    "Library": {
+      "pushed": "2022-06-13T19:48:53Z",
+      "lines": {}
+    },
+    "Mixed": {
+      "pushed": "2025-12-12T07:42:28Z",
+      "lines": {
+        "Shell": 26
+      }
+    },
+    "SOLID": {
+      "pushed": "2024-09-11T18:09:24Z",
+      "lines": {
+        "C#": 64
+      }
+    },
+    "Twitter_SocialAnalyzer": {
+      "pushed": "2022-06-25T10:40:07Z",
+      "lines": {
+        "R": 155
+      }
+    },
+    "WebScraping": {
+      "pushed": "2025-01-10T14:45:15Z",
+      "lines": {
+        "C#": 178,
+        "CSS": 40,
+        "Razor": 87
+      }
+    },
+    "WorkShop-CRUD-WindowBuilder-JavaMavenProject": {
+      "pushed": "2023-07-30T09:09:07Z",
+      "lines": {
+        "Java": 809
+      }
+    },
+    "konusarak-ogren-projesi": {
+      "pushed": "2025-11-13T07:59:00Z",
+      "lines": {
+        "C#": 96,
+        "CSS": 77,
+        "HTML": 40,
+        "JavaScript": 152,
+        "TypeScript": 165
+      }
+    },
+    "liman-taskmanager": {
+      "pushed": "2022-06-22T17:53:09Z",
+      "lines": {
+        "CSS": 1,
+        "PHP": 1252,
+        "Python": 2
+      }
+    },
+    "yuasset.github.io": {
+      "pushed": "2023-05-07T10:55:35Z",
+      "lines": {
+        "HTML": 7
+      }
+    }
+  },
+  "answers": {
+    "count": 1,
+    "seconds": 34
+  },
+  "coding": null,
+  "day": "2026-12-30",
+  "edition": 1,
+  "languages": [
+    {
+      "key": "C#",
+      "value": 2285
+    },
+    {
+      "key": "Razor",
+      "value": 2031
+    },
+    {
+      "key": "PHP",
+      "value": 1252
+    },
+    {
+      "key": "Java",
+      "value": 1216
+    },
+    {
+      "key": "C++",
+      "value": 313
+    },
+    {
+      "key": "ASP.NET",
+      "value": 266
+    },
+    {
+      "key": "CSS",
+      "value": 234
+    },
+    {
+      "key": "TypeScript",
+      "value": 165
+    },
+    {
+      "key": "R",
+      "value": 155
+    },
+    {
+      "key": "JavaScript",
+      "value": 152
+    },
+    {
+      "key": "HTML",
+      "value": 47
+    },
+    {
+      "key": "Yacc",
+      "value": 36
+    },
+    {
+      "key": "Shell",
+      "value": 26
+    },
+    {
+      "key": "SQL",
+      "value": 22
+    },
+    {
+      "key": "Lex",
+      "value": 20
+    },
+    {
+      "key": "Python",
+      "value": 2
+    }
+  ],
+  "codeRepos": 14
 }

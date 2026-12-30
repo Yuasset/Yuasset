@@ -1,21 +1,109 @@
 {
   "language": "tr",
   "page": "README.tr.md",
-  "layers": { "front": "Ön", "middle": "Orta", "back": "Arka" },
-  "join": { "front": "Ön katmanda çalışıyorum", "middle": "Orta katmanda çalışıyorum", "back": "Arka katmanda çalışıyorum" },
+  "layers": {
+    "front": "Ön",
+    "middle": "Orta",
+    "back": "Arka"
+  },
+  "join": {
+    "front": "Ön katmanda çalışıyorum",
+    "middle": "Orta katmanda çalışıyorum",
+    "back": "Arka katmanda çalışıyorum"
+  },
   "leave": "Adımı silin",
-  "nobody": "Plakalar henüz boş.",
-  "nobodyHint": "Rengi ilk gelen belirler.",
-  "one": "Şimdilik bir kişi.",
-  "many": "Şimdilik {count} kişi.",
-  "colorHint": "Panonun rengi {color}.",
-  "waiting": "adınız",
-  "contributions": "Son 12 ayda {value} katkı",
-  "since": "2018’den beri GitHub’da",
-  "asOf": "Sayıların son değiştiği gün: {day}",
-  "newest": "En yeni adlar: {names}",
-  "replyJoined": "Adınız artık **{layer}** plakasında. Panonun rengi şimdi `{color}`.\n\nYaklaşık beş dakika içinde [profilde](https://github.com/Yuasset) görünür. Uğradığınız için teşekkür ederim.\n\n[Adımı silin](https://github.com/Yuasset/Yuasset/issues/new?title=Ad%C4%B1m%C4%B1%20silin)",
-  "replySame": "Adınız zaten **{layer}** plakasında. Yeniden hoş geldiniz.",
-  "replyLeft": "Adınız panodan silindi. Bu kayıt ve deponun geçmişi herkese açık kalır.",
-  "replyUnknown": "Adınız panoda yoktu; bir şey değişmedi."
+  "weekdays": [
+    "pazartesi",
+    "salı",
+    "çarşamba",
+    "perşembe",
+    "cuma",
+    "cumartesi",
+    "pazar"
+  ],
+  "weekdaysShort": [
+    "Pzt",
+    "Sal",
+    "Çar",
+    "Per",
+    "Cum",
+    "Cmt",
+    "Paz"
+  ],
+  "months": [
+    "Ocak",
+    "Şubat",
+    "Mart",
+    "Nisan",
+    "Mayıs",
+    "Haziran",
+    "Temmuz",
+    "Ağustos",
+    "Eylül",
+    "Ekim",
+    "Kasım",
+    "Aralık"
+  ],
+  "monthsShort": [
+    "Oca",
+    "Şub",
+    "Mar",
+    "Nis",
+    "May",
+    "Haz",
+    "Tem",
+    "Ağu",
+    "Eyl",
+    "Eki",
+    "Kas",
+    "Ara"
+  ],
+  "board": {
+    "nobody": "Plakalar henüz boş.",
+    "nobodyHint": "Rengi ilk gelen belirler.",
+    "one": "Şimdilik bir kişi.",
+    "many": "Şimdilik {count} kişi.",
+    "color": "Panonun rengi {color}.",
+    "waiting": "adınız",
+    "newest": "En yeni adlar: {names}"
+  },
+  "print": {
+    "visits": "ziyaret oldu.",
+    "each": "Her biri bir nokta ekledi.",
+    "details": [
+      "güneş",
+      "kule",
+      "vapur",
+      "kubbeler",
+      "martılar",
+      "bütün pencereler"
+    ],
+    "new": "Beyaz: en yeni {value} ziyaret",
+    "edition": "Baskı no. {value}, {day}",
+    "line": "Şimdiye kadar **{value} ziyaret** oldu. Sırada görünecek olan: {next}, {at} ziyarette.",
+    "complete": "Şimdiye kadar **{value} ziyaret** oldu. Resim tamamlandı."
+  },
+  "measures": {
+    "code": "Kodum nelerden oluşuyor",
+    "codeLines": "Herkese açık {repos} depoda {value} satır.",
+    "codeNote": "Hazır tema ve kütüphane dosyaları sayılmadı.",
+    "others": "Ötekiler",
+    "weekday": "Benim günüm {day}",
+    "weekdayNote": "Son 12 ayın katkıları, haftanın günlerine göre.",
+    "year": "Mürekkeple bir yıl",
+    "yearTotal": "Son 12 ayda {value} katkı.",
+    "yearBest": "En yoğun gün {day}: {best} katkı.",
+    "work": "Bu sayfa iş başında",
+    "answer": "Ziyaretçiye cevap, saniye",
+    "guests": "Plakalardaki ad",
+    "visits": "Ziyaret",
+    "coding": "Editörde geçen saat (WakaTime)",
+    "edition": "Yapılan baskı"
+  },
+  "reply": {
+    "joined": "Adınız artık **{layer}** plakasında; sayfanın başındaki portremin kodunun arasında da yazıyor. Panonun rengi şimdi `{color}`.\n\nYaklaşık beş dakika içinde [profilde](https://github.com/Yuasset) görünür. Uğradığınız için teşekkür ederim.\n\n[Adımı silin](https://github.com/Yuasset/Yuasset/issues/new?title=Ad%C4%B1m%C4%B1%20silin)",
+    "same": "Adınız zaten **{layer}** plakasında. Yeniden hoş geldiniz.",
+    "left": "Adınız panodan ve portreden silindi. Bu kayıt ve deponun geçmişi herkese açık kalır.",
+    "unknown": "Adınız panoda yoktu; bir şey değişmedi."
+  }
 }

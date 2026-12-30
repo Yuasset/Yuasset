@@ -18,16 +18,15 @@ internal static class Desk
                 if (request.Asks(command))
                 {
                     var (_, isChanged) = ledger.Join(request.Login, layer, request.Day);
-                    return (isChanged ? words.ReplyJoined : words.ReplySame)
+                    return (isChanged ? words.Reply.Joined : words.Reply.Same)
                         .Replace("{layer}", words.Layers[layer])
-                        .Replace("{count}", words.Number(ledger.Guests.Count))
                         .Replace("{color}", Paint.Mix(ledger, isNight: true));
                 }
             }
 
             if (request.Asks(words.Leave))
             {
-                return ledger.Leave(request.Login) ? words.ReplyLeft : words.ReplyUnknown;
+                return ledger.Leave(request.Login) ? words.Reply.Left : words.Reply.Unknown;
             }
         }
 

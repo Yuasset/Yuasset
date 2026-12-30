@@ -1,37 +1,31 @@
-using System.Globalization;
-using System.Text.RegularExpressions;
-
 namespace Board;
 
-/// <summary>Panoda yazan sayılar ve en son değiştikleri gün.</summary>
-internal sealed partial record Facts(int Contributions, DateOnly Day)
+/// <summary>Son 12 ayın katkı özeti. Ay anahtarı `2026-12` biçimindedir; hafta pazartesiyle başlar.</summary>
+internal sealed record Calendar(int Total, IReadOnlyDictionary<string, int> Months, IReadOnlyList<int> Weekdays, DateOnly BestDay, int Best);
+
+/// <summary>Bir deponun dillere göre satır sayısı ve sayımın yapıldığı son gönderim zamanı.</summary>
+internal sealed record RepoCode(string Pushed, IReadOnlyDictionary<string, int> Lines);
+
+/// <summary>Panonun cevap hızı: kaç ziyaretçiye, ortalama kaç saniyede.</summary>
+internal sealed record Answers(int Count, int Seconds);
+
+/// <summary>Editörde geçen süre ve hangi aralığın toplamı olduğu.</summary>
+internal sealed record Coding(int Hours, string Range);
+
+/// <summary>Sayfada yazan bütün ölçümler.</summary>
+/// <param name="Visits">Sayacın gösterdiği ziyaret; programın kendi okumaları düşülmüştür.</param>
+/// <param name="NewVisits">Bir önceki baskıdan sonra gelen ziyaret.</param>
+/// <param name="OwnReads">Programın sayacı okuduğu kez; her okuma sayacı bir artırdığı için tutulur.</param>
+/// <param name="Edition">Baskı numarası. Ölçümlerden biri değiştikçe artar.</param>
+internal sealed record Facts(int Visits, int NewVisits, int OwnReads, Calendar Calendar, IReadOnlyDictionary<string, RepoCode> Code, Answers Answers, Coding? Coding, DateOnly Day, int Edition)
 {
-    private const string ContributionsAddress = "https://github.com/users/Yuasset/contributions";
+    /// <summary>Bütün depoların dillere göre toplam satırı, çoktan aza.</summary>
+    public IReadOnlyList<KeyValuePair<string, int>> Languages => [.. Code.Values
+        .SelectMany(repo => repo.Lines)
+        .GroupBy(line => line.Key, line => line.Value)
+        .Select(group => KeyValuePair.Create(group.Key, group.Sum()))
+        .OrderByDescending(line => line.Value).ThenBy(line => line.Key, StringComparer.Ordinal)];
 
-    /// <summary>Sayıları herkese açık profil sayfasından yeniler. Kaynak yanıt vermezse veya biçimi değişmişse o sayı eski hâliyle kalır.</summary>
-    public async Task<Facts> RefreshAsync(HttpClient client, DateOnly today)
-    {
-        var contributions = Read(await LoadAsync(client, ContributionsAddress), ContributionsPattern()) ?? Contributions;
-        return contributions == Contributions ? this : new Facts(contributions, today);
-    }
-
-    /// <summary>Metindeki ilk sayıyı okur; bulamazsa boş döner.</summary>
-    internal static int? Read(string text, Regex pattern) =>
-        pattern.Match(text) is { Success: true } match && int.TryParse(match.Groups[1].Value, NumberStyles.AllowThousands, CultureInfo.InvariantCulture, out var value) ? value : null;
-
-    private static async Task<string> LoadAsync(HttpClient client, string address)
-    {
-        try
-        {
-            return await client.GetStringAsync(address);
-        }
-        catch (Exception error) when (error is HttpRequestException or TaskCanceledException)
-        {
-            Console.WriteLine($"{new Uri(address).Host} did not answer; the last known number stays.");
-            return "";
-        }
-    }
-
-    [GeneratedRegex(@"([\d,]+)\s+contributions?\s+in the last year")]
-    internal static partial Regex ContributionsPattern();
+    /// <summary>İçinde sayılabilir kod bulunan depo sayısı.</summary>
+    public int CodeRepos => Code.Values.Count(repo => repo.Lines.Count > 0);
 }

@@ -1,21 +1,109 @@
 {
   "language": "en",
   "page": "README.md",
-  "layers": { "front": "Front", "middle": "Middle", "back": "Back" },
-  "join": { "front": "I work on the front layer", "middle": "I work on the middle layer", "back": "I work on the back layer" },
+  "layers": {
+    "front": "Front",
+    "middle": "Middle",
+    "back": "Back"
+  },
+  "join": {
+    "front": "I work on the front layer",
+    "middle": "I work on the middle layer",
+    "back": "I work on the back layer"
+  },
   "leave": "Take my name off",
-  "nobody": "The plates are still empty.",
-  "nobodyHint": "The first name decides the color.",
-  "one": "One person so far.",
-  "many": "{count} people so far.",
-  "colorHint": "The color of the board is {color}.",
-  "waiting": "your name",
-  "contributions": "{value} contributions in the last 12 months",
-  "since": "On GitHub since 2018",
-  "asOf": "Numbers last changed on {day}",
-  "newest": "Newest names: {names}",
-  "replyJoined": "Your name is on the **{layer}** plate now. The color of the board is `{color}` now.\n\nIt shows on [the profile](https://github.com/Yuasset) within about five minutes. Thank you for stopping by.\n\n[Take my name off](https://github.com/Yuasset/Yuasset/issues/new?title=Take%20my%20name%20off)",
-  "replySame": "Your name is already on the **{layer}** plate. Welcome back.",
-  "replyLeft": "Your name is off the board. This issue and the repository history stay public.",
-  "replyUnknown": "Your name was not on the board, so nothing changed."
+  "weekdays": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+  ],
+  "weekdaysShort": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+  ],
+  "months": [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ],
+  "monthsShort": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ],
+  "board": {
+    "nobody": "The plates are still empty.",
+    "nobodyHint": "The first name decides the color.",
+    "one": "One person so far.",
+    "many": "{count} people so far.",
+    "color": "The color of the board is {color}.",
+    "waiting": "your name",
+    "newest": "Newest names: {names}"
+  },
+  "print": {
+    "visits": "visits so far.",
+    "each": "Each one adds a dot.",
+    "details": [
+      "the sun",
+      "the tower",
+      "the ferry",
+      "the domes",
+      "the gulls",
+      "every window"
+    ],
+    "new": "White: the newest {value} visits",
+    "edition": "Print no. {value}, {day}",
+    "line": "**{value} visits** so far. Next to come into view: {next}, at {at} visits.",
+    "complete": "**{value} visits** so far. The picture is complete."
+  },
+  "measures": {
+    "code": "What my code is made of",
+    "codeLines": "{value} lines in {repos} public repositories.",
+    "codeNote": "Ready-made theme and library files are left out.",
+    "others": "Others",
+    "weekday": "{day} is my day",
+    "weekdayNote": "Contributions by weekday, last 12 months.",
+    "year": "A year in ink",
+    "yearTotal": "{value} contributions in the last 12 months.",
+    "yearBest": "{best} of them on {day}.",
+    "work": "This page at work",
+    "answer": "Seconds to answer a guest",
+    "guests": "Names on the plates",
+    "visits": "Visits so far",
+    "coding": "Hours in the editor (WakaTime)",
+    "edition": "Prints so far"
+  },
+  "reply": {
+    "joined": "Your name is on the **{layer}** plate now, and it is typed into my portrait at the top of the page. The color of the board is `{color}` now.\n\nIt shows on [the profile](https://github.com/Yuasset) within about five minutes. Thank you for stopping by.\n\n[Take my name off](https://github.com/Yuasset/Yuasset/issues/new?title=Take%20my%20name%20off)",
+    "same": "Your name is already on the **{layer}** plate. Welcome back.",
+    "left": "Your name is off the board and off the portrait. This issue and the repository history stay public.",
+    "unknown": "Your name was not on the board, so nothing changed."
+  }
 }

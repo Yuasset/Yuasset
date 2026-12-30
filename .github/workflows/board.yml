@@ -30,6 +30,8 @@ jobs:
       - run: dotnet build src/Board --configuration Release
       # Aynı anda iki istek gelirse ikincisi, güncel defterin üstüne baştan işlenir.
       - name: Update the board
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

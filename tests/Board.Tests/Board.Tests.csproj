@@ -11,5 +11,6 @@
     <Using Include="Xunit" />
     <ProjectReference Include="../../src/Board/Board.csproj" />
     <Content Include="../../words/*.json" CopyToOutputDirectory="PreserveNewest" LinkBase="files" />
+    <Content Include="../../data/print.json" CopyToOutputDirectory="PreserveNewest" LinkBase="files" />
   </ItemGroup>
 </Project>

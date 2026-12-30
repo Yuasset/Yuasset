@@ -1,3 +1,4 @@
+using System.IO.Compression;
 using System.Net;
 using System.Text.Json;
 using System.Xml.Linq;
@@ -7,8 +8,17 @@ namespace Board.Tests;
 public sealed class BoardTests
 {
     private static readonly DateOnly Today = new(2026, 12, 31);
-    private static readonly Facts Numbers = new(1554, Today);
-    private static readonly List<Words> Languages = [.. new[] { "en", "tr" }.Select(name => JsonSerializer.Deserialize<Words>(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "files", $"{name}.json")), new JsonSerializerOptions(JsonSerializerDefaults.Web))!)];
+    private static readonly List<Words> Languages = [Load<Words>("en"), Load<Words>("tr")];
+    private static readonly PrintSheet Sheet = Load<PrintSheet>("print");
+    private static readonly Look[] Themes = [new(IsNight: true), new(IsNight: false)];
+
+    private static readonly Facts Numbers = new(
+        Visits: 2753, NewVisits: 12, OwnReads: 4,
+        new Calendar(1554, new Dictionary<string, int> { ["2026-11"] = 0, ["2026-12"] = 1554 }, [0, 1, 2, 3, 4, 5, 6], new DateOnly(2026, 12, 10), 123),
+        new Dictionary<string, RepoCode> { ["shop"] = new("2026-01-01T00:00:00Z", new Dictionary<string, int> { ["C#"] = 900, ["Razor"] = 600, ["SQL"] = 20 }) },
+        new Answers(1, 34), Coding: null, Today, Edition: 7);
+
+    private static T Load<T>(string name) => JsonSerializer.Deserialize<T>(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "files", $"{name}.json")), new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
 
     private static Ledger CreateLedger(int front = 0, int middle = 0, int back = 0)
     {
@@ -93,27 +103,15 @@ public sealed class BoardTests
     [InlineData(0, 0, 0)]
     [InlineData(1, 0, 0)]
     [InlineData(40, 12, 25)]
-    public void Board_is_valid_in_every_language_and_theme(int front, int middle, int back)
-    {
-        foreach (var words in Languages)
-        {
-            foreach (var isNight in new[] { true, false })
-            {
-                var board = Paint.Draw(CreateLedger(front, middle, back), Numbers, words, isNight);
-
-                XDocument.Parse(board);
-                Assert.DoesNotMatch(@">[^<]*\{\w+\}[^<]*<", board);
-                Assert.Contains(words.Language == "tr" ? "1.554" : "1,554", board);
-            }
-        }
-    }
+    public void Board_is_valid_in_every_language_and_theme(int front, int middle, int back) =>
+        EveryLook((words, look) => AssertDrawing(Paint.Draw(CreateLedger(front, middle, back), words, look)));
 
     [Fact]
     public void Newest_names_come_first_and_long_names_are_cut()
     {
         var ledger = CreateLedger(front: 20);
         ledger.Join("a-very-long-account-name", "front", Today);
-        var board = Paint.Draw(ledger, Numbers, Languages[0], isNight: true);
+        var board = Paint.Draw(ledger, Languages[0], Themes[0]);
 
         Assert.Contains("a-very-long-ac…", board);
         Assert.Contains("front-guest-19", board);
@@ -124,30 +122,211 @@ public sealed class BoardTests
     public void Page_changes_only_between_the_marks()
     {
         const string page = "before\n<!-- guests -->\nold\n<!-- /guests -->\nafter\n";
-        var written = PageText.Write(page, PageText.Describe(CreateLedger(front: 7), Languages[0]));
+        var written = PageText.Replace(page, "guests", PageText.Describe(CreateLedger(front: 7), Languages[0]));
 
         Assert.StartsWith("before\n<!-- guests -->\nNewest names: [@front-guest-6](https://github.com/front-guest-6)", written);
         Assert.EndsWith("\n<!-- /guests -->\nafter\n", written);
         Assert.DoesNotContain("old", written);
-        Assert.Throws<InvalidDataException>(() => PageText.Write("nothing here", "text"));
+        Assert.Throws<InvalidDataException>(() => PageText.Replace("nothing here", "guests", "text"));
+    }
+
+    [Fact]
+    public void Portrait_carries_the_newest_names_until_they_leave()
+    {
+        const string cover = "a<!-- names front -->\nold\n<!-- /names front -->b<!-- names middle -->\n\n<!-- /names middle -->c<!-- names back -->\n\n<!-- /names back -->d";
+        var ledger = CreateLedger(front: 8);
+        var named = PageText.NameCover(cover, ledger, Themes[0]);
+
+        Assert.Contains(">front-guest-7</text>", named);
+        Assert.DoesNotContain(">front-guest-2</text>", named);
+        Assert.DoesNotContain("old", named);
+
+        ledger.Leave("front-guest-7");
+        Assert.DoesNotContain("front-guest-7", PageText.NameCover(named, ledger, Themes[0]));
     }
 
     [Theory]
-    [InlineData("<h2>\n 1,561 contributions\n in the last year</h2>", 1561, true)]
-    [InlineData("<h2>1,554 contributions in the last year</h2>", 1554, false)]
-    [InlineData("changed format", 1554, false)]
-    [InlineData(null, 1554, false)]
-    public async Task Number_refreshes_but_never_disappears(string? page, int contributions, bool isNewDay)
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(2753)]
+    public void Every_visit_adds_exactly_one_dot(int visits)
     {
-        using var client = new HttpClient(new FakeSource(page));
-        var fresh = await Numbers.RefreshAsync(client, Today.AddDays(1));
+        int CountAll(int count) => Enumerable.Range(0, 3).Sum(plate => PrintPaint.CountDots(count, plate));
 
-        Assert.Equal((contributions, isNewDay ? Today.AddDays(1) : Today), (fresh.Contributions, fresh.Day));
+        Assert.Equal(visits, CountAll(visits));
+        Assert.Equal(visits + 1, CountAll(visits + 1));
     }
 
-    private sealed class FakeSource(string? page) : HttpMessageHandler
+    [Fact]
+    public void Dots_stay_inside_the_picture()
     {
-        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
-            Task.FromResult(page is null ? new HttpResponseMessage(HttpStatusCode.ServiceUnavailable) : new HttpResponseMessage { Content = new StringContent(page) });
+        for (var dot = 0; dot < Sheet.Milestones[^1]; dot += 7)
+        {
+            var (x, y) = PrintPaint.Place(dot, Sheet);
+
+            Assert.All(Enumerable.Range(0, 3), plate => Assert.InRange(Sheet.Light(plate, x, y), 0, 1));
+        }
+    }
+
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(1, 1)]
+    [InlineData(2753, 12)]
+    [InlineData(29_999, 40)]
+    [InlineData(90_000, 40)]
+    public void Picture_is_valid_from_the_first_visit_to_the_last(int visits, int newVisits)
+    {
+        var facts = Numbers with { Visits = visits, NewVisits = newVisits };
+
+        EveryLook((words, look) =>
+        {
+            AssertDrawing(PrintPaint.Draw(Sheet, facts, words, look));
+            Assert.Equal(Sheet.Milestones.Count, words.Print.Details.Count);
+            var line = PageText.Describe(facts, Sheet, words);
+            Assert.Contains(words.Number(visits), line);
+            Assert.DoesNotMatch(@"\{\w+\}", line);
+        });
+    }
+
+    [Fact]
+    public void Cards_are_valid_on_good_days_and_empty_days()
+    {
+        var empty = Numbers with { Code = new Dictionary<string, RepoCode>(), Calendar = Numbers.Calendar with { Total = 0, Best = 0, Weekdays = [0, 0, 0, 0, 0, 0, 0], Months = new Dictionary<string, int> { ["2026-12"] = 0 } } };
+
+        foreach (var facts in new[] { Numbers, empty, Numbers with { Coding = new Coding(321, "last_year") } })
+        {
+            foreach (var draw in MeasurePaint.Cards.Values)
+            {
+                EveryLook((words, look) => AssertDrawing(draw(facts, CreateLedger(front: 1), words, look)));
+            }
+        }
+    }
+
+    [Fact]
+    public void Calendar_is_read_day_by_day()
+    {
+        const string page = """
+            <h2>1,561 contributions
+              in the last year</h2>
+            <td data-date="2026-12-10" id="d-4-1" class="ContributionCalendar-day"></td><tool-tip for="d-4-1">1,123 contributions on December 10th.</tool-tip>
+            <td data-date="2026-12-14" id="d-1-1" class="ContributionCalendar-day"></td><tool-tip for="d-1-1">1 contribution on December 14th.</tool-tip>
+            <td data-date="2026-11-30" id="d-1-0" class="ContributionCalendar-day"></td><tool-tip for="d-1-0">No contributions on November 30th.</tool-tip>
+            """;
+        var calendar = Readers.ReadCalendar(page)!;
+
+        Assert.Equal((1561, new DateOnly(2026, 12, 10), 1123), (calendar.Total, calendar.BestDay, calendar.Best));
+        Assert.Equal([1, 0, 0, 1123, 0, 0, 0], calendar.Weekdays);
+        Assert.Equal((0, 1124), (calendar.Months["2026-11"], calendar.Months["2026-12"]));
+        Assert.Null(Readers.ReadCalendar("changed format"));
+    }
+
+    [Theory]
+    [InlineData("Yuasset", 7200, 2)]
+    [InlineData("somebody-else", 7200, null)]
+    [InlineData(null, 7200, null)]
+    [InlineData("Yuasset", null, null)]
+    public void Editor_hours_count_only_when_the_account_is_mine(string? username, int? seconds, int? hours) =>
+        Assert.Equal(hours, Readers.ReadCoding(JsonSerializer.Serialize(new { data = new { username, total_seconds = seconds, range = "last_year" } }), Press.Owner)?.Hours);
+
+    [Fact]
+    public void Only_my_own_lines_are_counted()
+    {
+        using var file = new MemoryStream();
+        using (var zip = new ZipArchive(file, ZipArchiveMode.Create, leaveOpen: true))
+        {
+            foreach (var (path, text) in new[]
+            {
+                ("shop-main/Program.cs", "one\n\n  \ntwo\n"), ("shop-main/Views/Home.cshtml", "one\n"), ("shop-main/wwwroot/theme.css", "theme\n"),
+                ("shop-main/Migrations/First.cs", "made by a tool\n"), ("shop-main/js/jquery.js", "library\n"), ("shop-main/photo.png", "not code\n"),
+            })
+            {
+                using var writer = new StreamWriter(zip.CreateEntry(path).Open());
+                writer.Write(text);
+            }
+        }
+
+        file.Position = 0;
+        Assert.Equal(new Dictionary<string, int> { ["C#"] = 2, ["Razor"] = 1 }, Readers.CountLines(file));
+    }
+
+    [Fact]
+    public async Task Silent_sources_change_nothing()
+    {
+        using var client = new HttpClient(new FakeSource(_ => null));
+        var fresh = await new Press(client, "secret", []).RefreshAsync(Numbers, Today.AddDays(1));
+
+        Assert.Equal(Numbers, fresh);
+    }
+
+    [Theory]
+    [InlineData(2770, 2765, 12, 8)] // Programın dört eski okuması ve bu okuması düşülür.
+    [InlineData(2758, 2753, 12, 7)]
+    [InlineData(10, 2753, 12, 7)] // Sayaç sıfırlanırsa basılan noktalar silinmez.
+    public async Task Own_reads_are_not_visits(int shown, int visits, int newVisits, int edition)
+    {
+        using var client = new HttpClient(new FakeSource(address => address.Host == "komarev.com" ? $"<svg><text>Profile views</text><text>{shown:#,0}</text></svg>" : null));
+        var fresh = await new Press(client, "secret", []).RefreshAsync(Numbers, Today.AddDays(1));
+
+        Assert.Equal((visits, newVisits, 5, edition), (fresh.Visits, fresh.NewVisits, fresh.OwnReads, fresh.Edition));
+    }
+
+    [Fact]
+    public async Task Key_is_sent_only_to_github()
+    {
+        var source = new FakeSource(_ => null);
+        using var client = new HttpClient(source);
+        await new Press(client, "secret", []).RefreshAsync(Numbers, Today);
+
+        Assert.NotEmpty(source.HostsWithKey);
+        Assert.All(source.HostsWithKey, host => Assert.Equal("api.github.com", host));
+    }
+
+    [Fact]
+    public void Answer_time_comes_from_the_board_requests()
+    {
+        const string issues = """
+            [{"title":"I work on the front layer","created_at":"2026-12-31T09:00:00Z","closed_at":"2026-12-31T09:00:30Z"},
+             {"title":"Take my name off","created_at":"2026-12-31T09:00:00Z","closed_at":"2026-12-31T09:00:50Z"},
+             {"title":"Something else","created_at":"2026-12-01T09:00:00Z","closed_at":"2026-12-01T09:01:00Z"}]
+            """;
+
+        Assert.Equal(new Answers(2, 40), Readers.ReadAnswers(issues, ["I work on the front layer", "Take my name off"]));
+        Assert.Null(Readers.ReadAnswers("[]", []));
+        Assert.Null(Readers.ReadAnswers("", []));
+    }
+
+    private static void EveryLook(Action<Words, Look> check)
+    {
+        foreach (var words in Languages)
+        {
+            foreach (var look in Themes)
+            {
+                check(words, look);
+            }
+        }
+    }
+
+    private static void AssertDrawing(string svg)
+    {
+        var root = XDocument.Parse(svg).Root!;
+        Assert.DoesNotContain(root.Descendants().Where(part => part.Name.LocalName is "text" or "tspan"), part => part.Value.Contains('{'));
+        Assert.DoesNotContain("NaN", svg);
+        Assert.DoesNotContain("∞", svg);
+    }
+
+    private sealed class FakeSource(Func<Uri, string?> answer) : HttpMessageHandler
+    {
+        public List<string> HostsWithKey { get; } = [];
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            if (request.Headers.Authorization is not null)
+            {
+                HostsWithKey.Add(request.RequestUri!.Host);
+            }
+
+            return Task.FromResult(answer(request.RequestUri!) is { } text ? new HttpResponseMessage { Content = new StringContent(text) } : new HttpResponseMessage(HttpStatusCode.ServiceUnavailable));
+        }
     }
 }
