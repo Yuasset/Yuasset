@@ -4,7 +4,8 @@ using System.Text.Json;
 namespace Board;
 
 /// <summary>Ölçümleri kaynaklarından toplar. Yanıt vermeyen veya biçimi değişen kaynakta son bilinen değer korunur.</summary>
-internal sealed class Press(HttpClient client, string? token, IReadOnlyCollection<string> commands)
+/// <param name="wakaTimeId">WakaTime hesabının herkese açık kimliği. Boşsa hesap bağlı değildir ve hiç sorulmaz.</param>
+internal sealed class Press(HttpClient client, string? token, IReadOnlyCollection<string> commands, string? wakaTimeId = null)
 {
     /// <summary>Bütün sorguların sahibi. Başka hesaba ait sayı bu ad tutmadığı için sayfaya giremez.</summary>
     public const string Owner = "Yuasset";
@@ -23,11 +24,22 @@ internal sealed class Press(HttpClient client, string? token, IReadOnlyCollectio
             Calendar = Readers.ReadCalendar(await LoadAsync($"https://github.com/users/{Owner}/contributions")) ?? known.Calendar,
             Code = await CountCodeAsync(known.Code),
             Answers = Readers.ReadAnswers(await LoadAsync($"{Api}/repos/{Owner}/{Owner}/issues?state=closed&per_page=100"), commands) ?? known.Answers,
-            Coding = Readers.ReadCoding(await LoadAsync($"https://wakatime.com/api/v1/users/{Owner}/stats"), Owner) ?? known.Coding,
+            Coding = await ReadCodingAsync(known.Coding),
         };
         return JsonSerializer.Serialize(fresh) == JsonSerializer.Serialize(known)
             ? known with { OwnReads = reads }
             : fresh with { OwnReads = reads, NewVisits = visits - known.Visits, Day = today, Edition = known.Edition + 1 };
+    }
+
+    private async Task<Coding?> ReadCodingAsync(Coding? known)
+    {
+        if (!Guid.TryParse(wakaTimeId, out var id))
+        {
+            return null;
+        }
+
+        var address = $"https://wakatime.com/api/v1/users/{id}";
+        return Readers.ReadCoding(await LoadAsync(address), await LoadAsync($"{address}/stats"), Owner) ?? known;
     }
 
     private async Task<IReadOnlyDictionary<string, RepoCode>> CountCodeAsync(IReadOnlyDictionary<string, RepoCode> known)

@@ -97,7 +97,14 @@
     "answer": "Ziyaretçiye cevap, saniye",
     "guests": "Plakalardaki ad",
     "visits": "Ziyaret",
-    "coding": "Editörde geçen saat (WakaTime)",
+    "coding": "WakaTime saati, {range}",
+    "ranges": {
+      "last_7_days": "son 7 gün",
+      "last_30_days": "son 30 gün",
+      "last_6_months": "son 6 ay",
+      "last_year": "son 12 ay",
+      "all_time": "bugüne kadar"
+    },
     "edition": "Yapılan baskı"
   },
   "reply": {

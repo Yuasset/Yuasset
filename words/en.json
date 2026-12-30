@@ -97,7 +97,14 @@
     "answer": "Seconds to answer a guest",
     "guests": "Names on the plates",
     "visits": "Visits so far",
-    "coding": "Hours in the editor (WakaTime)",
+    "coding": "WakaTime hours, {range}",
+    "ranges": {
+      "last_7_days": "last 7 days",
+      "last_30_days": "last 30 days",
+      "last_6_months": "last 6 months",
+      "last_year": "last 12 months",
+      "all_time": "so far"
+    },
     "edition": "Prints so far"
   },
   "reply": {

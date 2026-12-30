@@ -194,7 +194,7 @@ public sealed class BoardTests
     {
         var empty = Numbers with { Code = new Dictionary<string, RepoCode>(), Calendar = Numbers.Calendar with { Total = 0, Best = 0, Weekdays = [0, 0, 0, 0, 0, 0, 0], Months = new Dictionary<string, int> { ["2026-12"] = 0 } } };
 
-        foreach (var facts in new[] { Numbers, empty, Numbers with { Coding = new Coding(321, "last_year") } })
+        foreach (var facts in new[] { Numbers, empty, Numbers with { Coding = new Coding(1321, "last_6_months") } })
         {
             foreach (var draw in MeasurePaint.Cards.Values)
             {
@@ -222,12 +222,44 @@ public sealed class BoardTests
     }
 
     [Theory]
-    [InlineData("Yuasset", 7200, 2)]
-    [InlineData("somebody-else", 7200, null)]
-    [InlineData(null, 7200, null)]
-    [InlineData("Yuasset", null, null)]
-    public void Editor_hours_count_only_when_the_account_is_mine(string? username, int? seconds, int? hours) =>
-        Assert.Equal(hours, Readers.ReadCoding(JsonSerializer.Serialize(new { data = new { username, total_seconds = seconds, range = "last_year" } }), Press.Owner)?.Hours);
+    [InlineData("Yuasset", 7200, "last_30_days", 2)]
+    [InlineData("yuasset", 7200, "all_time", 2)]
+    [InlineData("somebody-else", 7200, "last_30_days", null)]
+    [InlineData(null, 7200, "last_30_days", null)]
+    [InlineData("Yuasset", null, "last_30_days", null)]
+    [InlineData("Yuasset", 7200, "a_new_range", null)]
+    public void Editor_hours_count_only_when_the_account_is_mine(string? github, int? seconds, string range, int? hours)
+    {
+        var profile = JsonSerializer.Serialize(new { data = new { username = (string?)null, github_username = github } });
+        var stats = JsonSerializer.Serialize(new { data = new { total_seconds = seconds, range } });
+
+        Assert.Equal(hours, Readers.ReadCoding(profile, stats, Press.Owner)?.Hours);
+    }
+
+    [Fact]
+    public async Task Editor_hours_need_a_connected_account()
+    {
+        const string id = "11111111-2222-3333-4444-555555555555";
+        string? Reply(Uri address) => address.Host != "wakatime.com" ? null : address.AbsolutePath.EndsWith("/stats", StringComparison.Ordinal)
+            ? """{"data":{"total_seconds":36000,"range":"last_7_days"}}"""
+            : """{"data":{"github_username":"Yuasset"}}""";
+        var source = new FakeSource(Reply);
+        using var client = new HttpClient(source);
+
+        var connected = await new Press(client, null, [], id).RefreshAsync(Numbers, Today);
+        Assert.Equal(new Coding(10, "last_7_days"), connected.Coding);
+
+        using var silent = new HttpClient(new FakeSource(_ => null));
+        Assert.Equal(connected.Coding, (await new Press(silent, null, [], id).RefreshAsync(connected, Today)).Coding);
+
+        source.Addresses.Clear();
+        Assert.Null((await new Press(client, null, []).RefreshAsync(connected, Today)).Coding);
+        Assert.DoesNotContain(source.Addresses, address => address.Host == "wakatime.com");
+    }
+
+    [Fact]
+    public void Every_range_has_words_in_every_language() =>
+        Assert.All(Languages, words => Assert.All(Readers.Ranges, range => Assert.NotEmpty(words.Measures.Ranges[range])));
 
     [Fact]
     public void Only_my_own_lines_are_counted()
@@ -319,8 +351,11 @@ public sealed class BoardTests
     {
         public List<string> HostsWithKey { get; } = [];
 
+        public List<Uri> Addresses { get; } = [];
+
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
+            Addresses.Add(request.RequestUri!);
             if (request.Headers.Authorization is not null)
             {
                 HostsWithKey.Add(request.RequestUri!.Host);

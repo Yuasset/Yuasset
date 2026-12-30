@@ -93,7 +93,7 @@ internal static class MeasurePaint
         };
         if (facts.Coding is { } coding)
         {
-            rows.Add((words.Measures.Coding, words.Number(coding.Hours)));
+            rows.Add((words.Measures.Coding.Replace("{range}", words.Measures.Ranges[coding.Range]), words.Number(coding.Hours)));
         }
 
         rows.Add((words.Measures.Edition, words.Number(facts.Edition)));

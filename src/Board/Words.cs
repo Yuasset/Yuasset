@@ -30,7 +30,7 @@ internal sealed record PrintWords(string Visits, string Each, IReadOnlyList<stri
 /// <summary>Ölçüm kartlarının metinleri.</summary>
 internal sealed record MeasureWords(
     string Code, string CodeLines, string CodeNote, string Others, string Weekday, string WeekdayNote, string Year, string YearTotal, string YearBest,
-    string Work, string Answer, string Guests, string Visits, string Coding, string Edition);
+    string Work, string Answer, string Guests, string Visits, string Coding, IReadOnlyDictionary<string, string> Ranges, string Edition);
 
 /// <summary>Ziyaretçiye yazılan cevaplar.</summary>
 internal sealed record ReplyWords(string Joined, string Same, string Left, string Unknown);

@@ -43,23 +43,28 @@ internal static partial class Readers
     /// <summary>Ziyaret sayacının rozetindeki son sayıyı okur.</summary>
     public static int? ReadVisits(string badge) => BadgePattern().Matches(badge) is { Count: > 0 } found ? ToNumber(found[^1].Groups[1].Value) : null;
 
-    /// <summary>Editör süresini okur. Hesap beklenen kişiye ait değilse veya süre gizliyse boş döner.</summary>
-    public static Coding? ReadCoding(string json, string owner)
+    /// <summary>Sayfada adı bulunan süre aralıkları. Başka aralık gelirse sayı yazılmaz; neyin toplamı olduğu bilinmez.</summary>
+    public static readonly IReadOnlyList<string> Ranges = ["last_7_days", "last_30_days", "last_6_months", "last_year", "all_time"];
+
+    /// <summary>Editör süresini okur. Hesaba bağlı GitHub adı beklenen kişi değilse veya süre gizliyse boş döner.</summary>
+    public static Coding? ReadCoding(string profile, string stats, string owner)
     {
-        if (!json.StartsWith('{'))
+        if (!profile.StartsWith('{') || !stats.StartsWith('{'))
         {
             return null;
         }
 
-        using var document = JsonDocument.Parse(json);
-        if (!document.RootElement.TryGetProperty("data", out var data)
-            || !data.TryGetProperty("username", out var name) || !string.Equals(name.GetString(), owner, StringComparison.OrdinalIgnoreCase)
-            || !data.TryGetProperty("total_seconds", out var seconds) || seconds.ValueKind != JsonValueKind.Number)
+        using var account = JsonDocument.Parse(profile);
+        using var time = JsonDocument.Parse(stats);
+        if (!account.RootElement.TryGetProperty("data", out var person) || !time.RootElement.TryGetProperty("data", out var data)
+            || !person.TryGetProperty("github_username", out var name) || !string.Equals(name.GetString(), owner, StringComparison.OrdinalIgnoreCase)
+            || !data.TryGetProperty("total_seconds", out var seconds) || seconds.ValueKind != JsonValueKind.Number
+            || !data.TryGetProperty("range", out var range) || !Ranges.Contains(range.GetString()))
         {
             return null;
         }
 
-        return new Coding((int)(seconds.GetDouble() / 3600), data.GetProperty("range").GetString() ?? "");
+        return new Coding((int)(seconds.GetDouble() / 3600), range.GetString()!);
     }
 
     /// <summary>Kapanmış pano kayıtlarından ortalama cevap süresini hesaplar.</summary>

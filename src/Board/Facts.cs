@@ -12,6 +12,9 @@ internal sealed record Answers(int Count, int Seconds);
 /// <summary>Editörde geçen süre ve hangi aralığın toplamı olduğu.</summary>
 internal sealed record Coding(int Hours, string Range);
 
+/// <summary>Sayfaya bağlanan dış hesaplar. Yalnız herkese açık kimlikler durur; anahtar yazılmaz.</summary>
+internal sealed record Accounts(string WakaTime);
+
 /// <summary>Sayfada yazan bütün ölçümler.</summary>
 /// <param name="Visits">Sayacın gösterdiği ziyaret; programın kendi okumaları düşülmüştür.</param>
 /// <param name="NewVisits">Bir önceki baskıdan sonra gelen ziyaret.</param>

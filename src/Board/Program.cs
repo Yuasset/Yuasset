@@ -29,7 +29,7 @@ switch (args)
         {
             client.DefaultRequestHeaders.UserAgent.ParseAdd("profile-board");
             var commands = languages.SelectMany(words => words.Join.Values.Append(words.Leave)).ToList();
-            facts = await new Press(client, Environment.GetEnvironmentVariable("GITHUB_TOKEN"), commands).RefreshAsync(facts, DateOnly.FromDateTime(DateTime.UtcNow));
+            facts = await new Press(client, Environment.GetEnvironmentVariable("GITHUB_TOKEN"), commands, Load<Accounts>("data/accounts.json").WakaTime).RefreshAsync(facts, DateOnly.FromDateTime(DateTime.UtcNow));
         }
 
         Save("data/facts.json", facts);
