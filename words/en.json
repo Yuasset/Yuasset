@@ -1,0 +1,22 @@
+{
+  "language": "en",
+  "page": "README.md",
+  "layers": { "front": "Front", "middle": "Middle", "back": "Back" },
+  "join": { "front": "I work on the front layer", "middle": "I work on the middle layer", "back": "I work on the back layer" },
+  "leave": "Take my name off",
+  "nobody": "The plates are still empty.",
+  "nobodyHint": "The first name decides the color.",
+  "one": "One person so far.",
+  "many": "{count} people so far.",
+  "colorHint": "Mixed together, they make {color}.",
+  "waiting": "your name",
+  "hours": "{value} hours in the editor (WakaTime)",
+  "contributions": "{value} contributions in the last 12 months",
+  "since": "On GitHub since 2018",
+  "asOf": "Numbers last changed on {day}",
+  "newest": "Newest names: {names}",
+  "replyJoined": "Your name is on the **{layer}** plate now. With you, {count} on the board make the color `{color}`.\n\nIt shows on [the profile](https://github.com/Yuasset) within about five minutes. Thank you for stopping by.\n\n[Take my name off](https://github.com/Yuasset/Yuasset/issues/new?title=Take%20my%20name%20off)",
+  "replySame": "Your name is already on the **{layer}** plate. Welcome back.",
+  "replyLeft": "Your name is off the board. This issue and the repository history stay public.",
+  "replyUnknown": "Your name was not on the board, so nothing changed."
+}

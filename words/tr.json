@@ -1,0 +1,22 @@
+{
+  "language": "tr",
+  "page": "README.tr.md",
+  "layers": { "front": "Ön", "middle": "Orta", "back": "Arka" },
+  "join": { "front": "Ön katmanda çalışıyorum", "middle": "Orta katmanda çalışıyorum", "back": "Arka katmanda çalışıyorum" },
+  "leave": "Adımı silin",
+  "nobody": "Plakalar henüz boş.",
+  "nobodyHint": "Rengi ilk gelen belirler.",
+  "one": "Şimdilik bir kişi.",
+  "many": "Şimdilik {count} kişi.",
+  "colorHint": "Birlikte {color} rengini yapıyorlar.",
+  "waiting": "adınız",
+  "hours": "Editörde {value} saat (WakaTime sayacı)",
+  "contributions": "Son 12 ayda {value} katkı",
+  "since": "2018’den beri GitHub’da",
+  "asOf": "Sayıların son değiştiği gün: {day}",
+  "newest": "En yeni adlar: {names}",
+  "replyJoined": "Adınız artık **{layer}** plakasında. Sizinle birlikte {count} kişi `{color}` rengini yapıyor.\n\nYaklaşık beş dakika içinde [profilde](https://github.com/Yuasset) görünür. Uğradığınız için teşekkür ederim.\n\n[Adımı silin](https://github.com/Yuasset/Yuasset/issues/new?title=Ad%C4%B1m%C4%B1%20silin)",
+  "replySame": "Adınız zaten **{layer}** plakasında. Yeniden hoş geldiniz.",
+  "replyLeft": "Adınız panodan silindi. Bu kayıt ve deponun geçmişi herkese açık kalır.",
+  "replyUnknown": "Adınız panoda yoktu; bir şey değişmedi."
+}
