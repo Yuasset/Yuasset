@@ -257,6 +257,12 @@ public sealed class BoardTests
         Assert.DoesNotContain(source.Addresses, address => address.Host == "wakatime.com");
     }
 
+    [Theory]
+    [InlineData(0, false)]
+    [InlineData(1, true)]
+    public void Empty_editor_hours_are_not_shown(int hours, bool isShown) => EveryLook((words, look) =>
+        Assert.Equal(isShown, MeasurePaint.Cards["work"](Numbers with { Coding = new Coding(hours, "last_year") }, CreateLedger(), words, look).Contains("WakaTime")));
+
     [Fact]
     public void Every_range_has_words_in_every_language() =>
         Assert.All(Languages, words => Assert.All(Readers.Ranges, range => Assert.NotEmpty(words.Measures.Ranges[range])));

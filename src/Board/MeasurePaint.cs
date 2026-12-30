@@ -91,7 +91,7 @@ internal static class MeasurePaint
             (words.Measures.Guests, words.Number(ledger.Guests.Count)),
             (words.Measures.Answer, words.Number(facts.Answers.Seconds)),
         };
-        if (facts.Coding is { } coding)
+        if (facts.Coding is { Hours: > 0 } coding)
         {
             rows.Add((words.Measures.Coding.Replace("{range}", words.Measures.Ranges[coding.Range]), words.Number(coding.Hours)));
         }
