@@ -45,5 +45,5 @@ foreach (var words in languages)
     File.WriteAllText(words.Page, PageText.Write(File.ReadAllText(words.Page), PageText.Describe(ledger, words)));
 }
 
-Console.WriteLine($"{ledger.Guests.Count} guests, {facts.Hours} hours, {facts.Contributions} contributions.");
+Console.WriteLine($"{ledger.Guests.Count} guests, {facts.Contributions} contributions.");
 return 0;

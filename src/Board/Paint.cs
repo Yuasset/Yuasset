@@ -65,15 +65,9 @@ internal static class Paint
             .Append($"<text x=\"748\" y=\"232\" font-size=\"24\" font-weight=\"600\" fill=\"{strong}\">{Escape(title)}</text>")
             .Append($"<text x=\"748\" y=\"264\" font-size=\"20\" fill=\"{quiet}\">{Escape(count == 0 ? words.NobodyHint : words.ColorHint.Replace("{color}", color))}</text>")
             .Append($"<path d=\"M748 300H1180\" stroke=\"{line}\"/>");
-        var rows = new[] { (words.Hours, facts.Hours), (words.Contributions, facts.Contributions) };
-        for (var row = 0; row < rows.Length; row++)
-        {
-            var (text, value) = rows[row];
-            var parts = text.Split("{value}");
-            svg.Append($"<text x=\"748\" y=\"{346 + (row * 38)}\" font-size=\"21\" fill=\"{quiet}\">{Escape(parts[0])}<tspan font-weight=\"700\" fill=\"{strong}\">{words.Number(value)}</tspan>{Escape(parts[1])}</text>");
-        }
-
-        svg.Append($"<text x=\"748\" y=\"422\" font-size=\"21\" fill=\"{quiet}\">{Escape(words.Since)}</text><text x=\"748\" y=\"470\" font-size=\"18\" fill=\"{quiet}\">{Escape(words.AsOf.Replace("{day}", Day(facts.Day, words.Language)))}</text></g></svg>\n");
+        var parts = words.Contributions.Split("{value}");
+        svg.Append($"<text x=\"748\" y=\"346\" font-size=\"21\" fill=\"{quiet}\">{Escape(parts[0])}<tspan font-weight=\"700\" fill=\"{strong}\">{words.Number(facts.Contributions)}</tspan>{Escape(parts[1])}</text>");
+        svg.Append($"<text x=\"748\" y=\"384\" font-size=\"21\" fill=\"{quiet}\">{Escape(words.Since)}</text><text x=\"748\" y=\"432\" font-size=\"18\" fill=\"{quiet}\">{Escape(words.AsOf.Replace("{day}", Day(facts.Day, words.Language)))}</text></g></svg>\n");
         return svg.ToString();
     }
 

@@ -83,7 +83,7 @@ Which layer do you work on? Pick one and press **Create** on the page that opens
 <a href="https://github.com/Yuasset/Yuasset/issues/new?title=I%20work%20on%20the%20back%20layer&body=Press%20Create.%20Your%20name%20is%20printed%20on%20the%20plate%20in%20a%20minute%20or%20two."><picture><source media="(prefers-color-scheme: dark)" srcset="art/pick-back-en-dark.svg"><img src="art/pick-back-en-light.svg" width="274" alt="I work on the back"></picture></a>
 </p>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="art/board-en-dark.svg"><img src="art/board-en-light.svg" alt="Three plates named front, middle and back, printed with the names of visitors. Next to them the color they make together, the hours I have spent in the editor and my contributions in the last 12 months."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="art/board-en-dark.svg"><img src="art/board-en-light.svg" alt="Three plates named front, middle and back, printed with the names of visitors. Next to them the color they make together and my contributions in the last 12 months."></picture>
 
 <!-- guests -->
 Newest names: [@Yuasset](https://github.com/Yuasset)

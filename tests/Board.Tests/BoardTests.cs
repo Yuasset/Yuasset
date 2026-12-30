@@ -7,7 +7,7 @@ namespace Board.Tests;
 public sealed class BoardTests
 {
     private static readonly DateOnly Today = new(2026, 12, 31);
-    private static readonly Facts Numbers = new(14491, 554, Today);
+    private static readonly Facts Numbers = new(1554, Today);
     private static readonly List<Words> Languages = [.. new[] { "en", "tr" }.Select(name => JsonSerializer.Deserialize<Words>(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "files", $"{name}.json")), new JsonSerializerOptions(JsonSerializerDefaults.Web))!)];
 
     private static Ledger CreateLedger(int front = 0, int middle = 0, int back = 0)
@@ -103,7 +103,7 @@ public sealed class BoardTests
 
                 XDocument.Parse(board);
                 Assert.DoesNotMatch(@">[^<]*\{\w+\}[^<]*<", board);
-                Assert.Contains(words.Language == "tr" ? "14.491" : "14,491", board);
+                Assert.Contains(words.Language == "tr" ? "1.554" : "1,554", board);
             }
         }
     }
@@ -133,23 +133,21 @@ public sealed class BoardTests
     }
 
     [Theory]
-    [InlineData("<text>14,502 hrs 3 mins</text>", "<h2>\n 561 contributions\n in the last year</h2>", 14502, 561, true)]
-    [InlineData("<text>14,491 hrs 25 mins</text>", "<h2>554 contributions in the last year</h2>", 14491, 554, false)]
-    [InlineData("changed format", null, 14491, 554, false)]
-    public async Task Numbers_refresh_but_never_disappear(string badge, string? page, int hours, int contributions, bool isNewDay)
+    [InlineData("<h2>\n 1,561 contributions\n in the last year</h2>", 1561, true)]
+    [InlineData("<h2>1,554 contributions in the last year</h2>", 1554, false)]
+    [InlineData("changed format", 1554, false)]
+    [InlineData(null, 1554, false)]
+    public async Task Number_refreshes_but_never_disappears(string? page, int contributions, bool isNewDay)
     {
-        using var client = new HttpClient(new FakeSource(badge, page));
+        using var client = new HttpClient(new FakeSource(page));
         var fresh = await Numbers.RefreshAsync(client, Today.AddDays(1));
 
-        Assert.Equal((hours, contributions, isNewDay ? Today.AddDays(1) : Today), (fresh.Hours, fresh.Contributions, fresh.Day));
+        Assert.Equal((contributions, isNewDay ? Today.AddDays(1) : Today), (fresh.Contributions, fresh.Day));
     }
 
-    private sealed class FakeSource(string badge, string? page) : HttpMessageHandler
+    private sealed class FakeSource(string? page) : HttpMessageHandler
     {
-        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
-        {
-            var text = request.RequestUri!.Host == "wakatime.com" ? badge : page;
-            return Task.FromResult(text is null ? new HttpResponseMessage(HttpStatusCode.ServiceUnavailable) : new HttpResponseMessage { Content = new StringContent(text) });
-        }
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+            Task.FromResult(page is null ? new HttpResponseMessage(HttpStatusCode.ServiceUnavailable) : new HttpResponseMessage { Content = new StringContent(page) });
     }
 }

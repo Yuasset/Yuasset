@@ -83,7 +83,7 @@ Siz hangi katmanda çalışıyorsunuz? Birini seçin, açılan sayfada **Create*
 <a href="https://github.com/Yuasset/Yuasset/issues/new?title=Arka%20katmanda%20%C3%A7al%C4%B1%C5%9F%C4%B1yorum&body=Create%20d%C3%BC%C4%9Fmesine%20bas%C4%B1n.%20Ad%C4%B1n%C4%B1z%20bir%20iki%20dakikada%20plakaya%20bas%C4%B1l%C4%B1r."><picture><source media="(prefers-color-scheme: dark)" srcset="art/pick-back-tr-dark.svg"><img src="art/pick-back-tr-light.svg" width="274" alt="Arka katmandayım"></picture></a>
 </p>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="art/board-tr-dark.svg"><img src="art/board-tr-light.svg" alt="Ön, orta ve arka adlı üç plaka; üzerlerinde ziyaretçilerin adları basılı. Yanlarında birlikte yaptıkları renk, editörde geçirdiğim saat ve son 12 aydaki katkılarım."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="art/board-tr-dark.svg"><img src="art/board-tr-light.svg" alt="Ön, orta ve arka adlı üç plaka; üzerlerinde ziyaretçilerin adları basılı. Yanlarında birlikte yaptıkları renk ve son 12 aydaki katkılarım."></picture>
 
 <!-- guests -->
 En yeni adlar: [@Yuasset](https://github.com/Yuasset)

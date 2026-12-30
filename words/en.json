@@ -10,7 +10,6 @@
   "many": "{count} people so far.",
   "colorHint": "The color of the board is {color}.",
   "waiting": "your name",
-  "hours": "{value} hours in the editor (WakaTime)",
   "contributions": "{value} contributions in the last 12 months",
   "since": "On GitHub since 2018",
   "asOf": "Numbers last changed on {day}",
