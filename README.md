@@ -86,7 +86,7 @@ Which layer do you work on? Pick one and press **Create** on the page that opens
 <picture><source media="(prefers-color-scheme: dark)" srcset="art/board-en-dark.svg"><img src="art/board-en-light.svg" alt="Three plates named front, middle and back, printed with the names of visitors. Next to them the color they make together, the hours I have spent in the editor and my contributions in the last 12 months."></picture>
 
 <!-- guests -->
-
+Newest names: [@Yuasset](https://github.com/Yuasset)
 <!-- /guests -->
 
 <details>

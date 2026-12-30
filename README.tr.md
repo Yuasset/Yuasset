@@ -86,7 +86,7 @@ Siz hangi katmanda çalışıyorsunuz? Birini seçin, açılan sayfada **Create*
 <picture><source media="(prefers-color-scheme: dark)" srcset="art/board-tr-dark.svg"><img src="art/board-tr-light.svg" alt="Ön, orta ve arka adlı üç plaka; üzerlerinde ziyaretçilerin adları basılı. Yanlarında birlikte yaptıkları renk, editörde geçirdiğim saat ve son 12 aydaki katkılarım."></picture>
 
 <!-- guests -->
-
+En yeni adlar: [@Yuasset](https://github.com/Yuasset)
 <!-- /guests -->
 
 <details>
