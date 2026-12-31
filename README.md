@@ -101,7 +101,7 @@ You already did: opening this page added a dot. This is an evening in Istanbul, 
 <picture><source media="(prefers-color-scheme: dark)" srcset="art/print-en-dark.svg"><img src="art/print-en-light.svg" alt="An evening in Istanbul, made of colored dots: a tower, a ferry and a low sun. Every visit adds one dot."></picture>
 
 <!-- visits -->
-**2,761 visits** so far. Next to come into view: the ferry, at 4,000 visits.
+**2,762 visits** so far. Next to come into view: the ferry, at 4,000 visits.
 <!-- /visits -->
 
 ### Add your name too
