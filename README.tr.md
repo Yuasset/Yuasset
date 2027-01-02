@@ -101,7 +101,7 @@ Bıraktınız bile: bu sayfayı açmanız bir nokta ekledi. Resim, üç renkle b
 <picture><source media="(prefers-color-scheme: dark)" srcset="art/print-tr-dark.svg"><img src="art/print-tr-light.svg" alt="Renkli noktalardan oluşan bir İstanbul akşamı: kule, vapur ve alçalan güneş. Her ziyaret bir nokta ekler."></picture>
 
 <!-- visits -->
-Şimdiye kadar **2.762 ziyaret** oldu. Sırada görünecek olan: vapur, 4.000 ziyarette.
+Şimdiye kadar **2.769 ziyaret** oldu. Sırada görünecek olan: vapur, 4.000 ziyarette.
 <!-- /visits -->
 
 ### Adınızı da ekleyin
